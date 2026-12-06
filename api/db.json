@@ -1,0 +1,16 @@
+{
+  "productos": [
+    {
+      "id": "1",
+      "nombre": "Producto de prueba",
+      "precio": 150,
+      "stock": 20
+    },
+    {
+      "id": "2",
+      "nombre": "Segundo producto",
+      "precio": 250,
+      "stock": 10
+    }
+  ]
+}
