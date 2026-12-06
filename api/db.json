@@ -63,7 +63,9 @@
           "DDR5"
         ],
         "estimatedPeakW": 88,
-        "integratedGraphics": true
+        "integratedGraphics": true,
+        "cores": 6,
+        "tdpW": 65
       }
     },
     {
@@ -82,7 +84,9 @@
           "DDR5"
         ],
         "estimatedPeakW": 117,
-        "integratedGraphics": false
+        "integratedGraphics": false,
+        "cores": 6,
+        "tdpW": 65
       }
     },
     {
@@ -102,7 +106,8 @@
         "formFactor": "mATX",
         "m2Slots": 2,
         "sataPorts": 4,
-        "pcieX16Slots": 1
+        "pcieX16Slots": 1,
+        "maxMemorySpeedMTs": 5600
       }
     },
     {
@@ -122,7 +127,8 @@
         "formFactor": "mATX",
         "m2Slots": 1,
         "sataPorts": 4,
-        "pcieX16Slots": 1
+        "pcieX16Slots": 1,
+        "maxMemorySpeedMTs": 3200
       }
     },
     {
@@ -140,7 +146,8 @@
         "powerConnectors": [
           "PCIe 8 pines"
         ],
-        "slotWidth": 2
+        "slotWidth": 2,
+        "vramGB": 8
       }
     },
     {
@@ -158,7 +165,8 @@
         "powerConnectors": [
           "16 pines"
         ],
-        "slotWidth": 3
+        "slotWidth": 3,
+        "vramGB": 16
       }
     },
     {
@@ -295,6 +303,597 @@
         ],
         "heightMm": 152,
         "ratedCoolingW": 150
+      }
+    },
+    {
+      "id": "cpu-3",
+      "categoryId": "cpu",
+      "name": "Axion 5600G",
+      "brand": "Axion",
+      "price": 899,
+      "stock": 6,
+      "image": "",
+      "description": "Modelo ficticio. Especificaciones y precio ilustrativos para BuildPC.",
+      "specs": {
+        "socket": "AM4",
+        "supportedMemoryTypes": [
+          "DDR4"
+        ],
+        "tdpW": 65,
+        "estimatedPeakW": 88,
+        "integratedGraphics": true,
+        "cores": 6
+      }
+    },
+    {
+      "id": "cpu-4",
+      "categoryId": "cpu",
+      "name": "Axion 7700",
+      "brand": "Axion",
+      "price": 1990,
+      "stock": 7,
+      "image": "",
+      "description": "Modelo ficticio. Especificaciones y precio ilustrativos para BuildPC.",
+      "specs": {
+        "socket": "AM5",
+        "supportedMemoryTypes": [
+          "DDR5"
+        ],
+        "tdpW": 65,
+        "estimatedPeakW": 88,
+        "integratedGraphics": true,
+        "cores": 8
+      }
+    },
+    {
+      "id": "cpu-5",
+      "categoryId": "cpu",
+      "name": "Axion 7900X",
+      "brand": "Axion",
+      "price": 2850,
+      "stock": 3,
+      "image": "",
+      "description": "Modelo ficticio. Especificaciones y precio ilustrativos para BuildPC.",
+      "specs": {
+        "socket": "AM5",
+        "supportedMemoryTypes": [
+          "DDR5"
+        ],
+        "tdpW": 170,
+        "estimatedPeakW": 230,
+        "integratedGraphics": true,
+        "cores": 12
+      }
+    },
+    {
+      "id": "cpu-6",
+      "categoryId": "cpu",
+      "name": "Corevia 1210",
+      "brand": "Corevia",
+      "price": 790,
+      "stock": 4,
+      "image": "",
+      "description": "Modelo ficticio. Especificaciones y precio ilustrativos para BuildPC.",
+      "specs": {
+        "socket": "LGA1700",
+        "supportedMemoryTypes": [
+          "DDR4",
+          "DDR5"
+        ],
+        "tdpW": 60,
+        "estimatedPeakW": 89,
+        "integratedGraphics": true,
+        "cores": 4
+      }
+    },
+    {
+      "id": "cpu-7",
+      "categoryId": "cpu",
+      "name": "Corevia 1460K",
+      "brand": "Corevia",
+      "price": 2290,
+      "stock": 5,
+      "image": "",
+      "description": "Modelo ficticio. Especificaciones y precio ilustrativos para BuildPC.",
+      "specs": {
+        "socket": "LGA1700",
+        "supportedMemoryTypes": [
+          "DDR4",
+          "DDR5"
+        ],
+        "tdpW": 125,
+        "estimatedPeakW": 181,
+        "integratedGraphics": true,
+        "cores": 14
+      }
+    },
+    {
+      "id": "motherboard-3",
+      "categoryId": "motherboard",
+      "name": "Axion A520 Compact",
+      "brand": "Axion",
+      "price": 490,
+      "stock": 6,
+      "image": "",
+      "description": "Modelo ficticio. Especificaciones y precio ilustrativos para BuildPC.",
+      "specs": {
+        "socket": "AM4",
+        "memoryType": "DDR4",
+        "maxMemoryGB": 64,
+        "memorySlots": 2,
+        "maxMemorySpeedMTs": 3200,
+        "formFactor": "mATX",
+        "m2Slots": 1,
+        "sataPorts": 4,
+        "pcieX16Slots": 1
+      }
+    },
+    {
+      "id": "motherboard-4",
+      "categoryId": "motherboard",
+      "name": "Axion B550 Studio",
+      "brand": "Axion",
+      "price": 835,
+      "stock": 7,
+      "image": "",
+      "description": "Modelo ficticio. Especificaciones y precio ilustrativos para BuildPC.",
+      "specs": {
+        "socket": "AM4",
+        "memoryType": "DDR4",
+        "maxMemoryGB": 128,
+        "memorySlots": 4,
+        "maxMemorySpeedMTs": 3600,
+        "formFactor": "ATX",
+        "m2Slots": 2,
+        "sataPorts": 6,
+        "pcieX16Slots": 2
+      }
+    },
+    {
+      "id": "motherboard-5",
+      "categoryId": "motherboard",
+      "name": "Axion B650 Mini",
+      "brand": "Axion",
+      "price": 1190,
+      "stock": 3,
+      "image": "",
+      "description": "Modelo ficticio. Especificaciones y precio ilustrativos para BuildPC.",
+      "specs": {
+        "socket": "AM5",
+        "memoryType": "DDR5",
+        "maxMemoryGB": 96,
+        "memorySlots": 2,
+        "maxMemorySpeedMTs": 6000,
+        "formFactor": "Mini-ITX",
+        "m2Slots": 2,
+        "sataPorts": 2,
+        "pcieX16Slots": 1
+      }
+    },
+    {
+      "id": "motherboard-6",
+      "categoryId": "motherboard",
+      "name": "Corevia H610 Essential",
+      "brand": "Corevia",
+      "price": 610,
+      "stock": 4,
+      "image": "",
+      "description": "Modelo ficticio. Especificaciones y precio ilustrativos para BuildPC.",
+      "specs": {
+        "socket": "LGA1700",
+        "memoryType": "DDR4",
+        "maxMemoryGB": 64,
+        "memorySlots": 2,
+        "maxMemorySpeedMTs": 3200,
+        "formFactor": "mATX",
+        "m2Slots": 1,
+        "sataPorts": 4,
+        "pcieX16Slots": 1
+      }
+    },
+    {
+      "id": "motherboard-7",
+      "categoryId": "motherboard",
+      "name": "Corevia B760 Studio",
+      "brand": "Corevia",
+      "price": 1290,
+      "stock": 5,
+      "image": "",
+      "description": "Modelo ficticio. Especificaciones y precio ilustrativos para BuildPC.",
+      "specs": {
+        "socket": "LGA1700",
+        "memoryType": "DDR5",
+        "maxMemoryGB": 128,
+        "memorySlots": 4,
+        "maxMemorySpeedMTs": 6000,
+        "formFactor": "ATX",
+        "m2Slots": 3,
+        "sataPorts": 4,
+        "pcieX16Slots": 2
+      }
+    },
+    {
+      "id": "gpu-3",
+      "categoryId": "gpu",
+      "name": "Vertex G30",
+      "brand": "Vertex",
+      "price": 1290,
+      "stock": 6,
+      "image": "",
+      "description": "Modelo ficticio. Especificaciones y precio ilustrativos para BuildPC.",
+      "specs": {
+        "lengthMm": 175,
+        "estimatedPeakW": 70,
+        "powerConnectors": [],
+        "slotWidth": 2,
+        "vramGB": 4
+      }
+    },
+    {
+      "id": "gpu-4",
+      "categoryId": "gpu",
+      "name": "Vertex G50 Compact",
+      "brand": "Vertex",
+      "price": 1990,
+      "stock": 7,
+      "image": "",
+      "description": "Modelo ficticio. Especificaciones y precio ilustrativos para BuildPC.",
+      "specs": {
+        "lengthMm": 208,
+        "estimatedPeakW": 125,
+        "powerConnectors": [
+          "PCIe 8 pines"
+        ],
+        "slotWidth": 2,
+        "vramGB": 8
+      }
+    },
+    {
+      "id": "gpu-5",
+      "categoryId": "gpu",
+      "name": "Ion R70",
+      "brand": "Ion",
+      "price": 3490,
+      "stock": 3,
+      "image": "",
+      "description": "Modelo ficticio. Especificaciones y precio ilustrativos para BuildPC.",
+      "specs": {
+        "lengthMm": 285,
+        "estimatedPeakW": 225,
+        "powerConnectors": [
+          "PCIe 8 pines",
+          "PCIe 8 pines"
+        ],
+        "slotWidth": 2.5,
+        "vramGB": 12
+      }
+    },
+    {
+      "id": "gpu-6",
+      "categoryId": "gpu",
+      "name": "Vertex G80",
+      "brand": "Vertex",
+      "price": 4290,
+      "stock": 4,
+      "image": "",
+      "description": "Modelo ficticio. Especificaciones y precio ilustrativos para BuildPC.",
+      "specs": {
+        "lengthMm": 312,
+        "estimatedPeakW": 280,
+        "powerConnectors": [
+          "16 pines"
+        ],
+        "slotWidth": 3,
+        "vramGB": 16
+      }
+    },
+    {
+      "id": "ram-3",
+      "categoryId": "ram",
+      "name": "Flux DDR4 8 GB",
+      "brand": "Flux",
+      "price": 180,
+      "stock": 6,
+      "image": "",
+      "description": "Modelo ficticio. Especificaciones y precio ilustrativos para BuildPC.",
+      "specs": {
+        "memoryType": "DDR4",
+        "capacityGB": 8,
+        "moduleCount": 1,
+        "speedMTs": 3200
+      }
+    },
+    {
+      "id": "ram-4",
+      "categoryId": "ram",
+      "name": "Flux DDR4 32 GB",
+      "brand": "Flux",
+      "price": 590,
+      "stock": 7,
+      "image": "",
+      "description": "Modelo ficticio. Especificaciones y precio ilustrativos para BuildPC.",
+      "specs": {
+        "memoryType": "DDR4",
+        "capacityGB": 32,
+        "moduleCount": 2,
+        "speedMTs": 3200
+      }
+    },
+    {
+      "id": "ram-5",
+      "categoryId": "ram",
+      "name": "Ion DDR5 16 GB",
+      "brand": "Ion",
+      "price": 460,
+      "stock": 3,
+      "image": "",
+      "description": "Modelo ficticio. Especificaciones y precio ilustrativos para BuildPC.",
+      "specs": {
+        "memoryType": "DDR5",
+        "capacityGB": 16,
+        "moduleCount": 2,
+        "speedMTs": 5200
+      }
+    },
+    {
+      "id": "ram-6",
+      "categoryId": "ram",
+      "name": "Flux DDR5 64 GB",
+      "brand": "Flux",
+      "price": 1520,
+      "stock": 4,
+      "image": "",
+      "description": "Modelo ficticio. Especificaciones y precio ilustrativos para BuildPC.",
+      "specs": {
+        "memoryType": "DDR5",
+        "capacityGB": 64,
+        "moduleCount": 2,
+        "speedMTs": 5600
+      }
+    },
+    {
+      "id": "storage-3",
+      "categoryId": "storage",
+      "name": "Vector NVMe 500 GB",
+      "brand": "Vector",
+      "price": 320,
+      "stock": 6,
+      "image": "",
+      "description": "Modelo ficticio. Especificaciones y precio ilustrativos para BuildPC.",
+      "specs": {
+        "interface": "NVMe",
+        "formFactor": "M.2",
+        "capacityGB": 500
+      }
+    },
+    {
+      "id": "storage-4",
+      "categoryId": "storage",
+      "name": "Vector NVMe 2 TB",
+      "brand": "Vector",
+      "price": 920,
+      "stock": 7,
+      "image": "",
+      "description": "Modelo ficticio. Especificaciones y precio ilustrativos para BuildPC.",
+      "specs": {
+        "interface": "NVMe",
+        "formFactor": "M.2",
+        "capacityGB": 2000
+      }
+    },
+    {
+      "id": "storage-5",
+      "categoryId": "storage",
+      "name": "Ion SATA 1 TB",
+      "brand": "Ion",
+      "price": 460,
+      "stock": 3,
+      "image": "",
+      "description": "Modelo ficticio. Especificaciones y precio ilustrativos para BuildPC.",
+      "specs": {
+        "interface": "SATA",
+        "formFactor": "2.5\"",
+        "capacityGB": 1000
+      }
+    },
+    {
+      "id": "psu-3",
+      "categoryId": "psu",
+      "name": "Pulse 500 W",
+      "brand": "Pulse",
+      "price": 425,
+      "stock": 6,
+      "image": "",
+      "description": "Modelo ficticio. Especificaciones y precio ilustrativos para BuildPC.",
+      "specs": {
+        "wattage": 500,
+        "formFactor": "ATX",
+        "connectors": [
+          "PCIe 8 pines"
+        ],
+        "efficiencyRating": "Bronze"
+      }
+    },
+    {
+      "id": "psu-4",
+      "categoryId": "psu",
+      "name": "Pulse 750 W",
+      "brand": "Pulse",
+      "price": 845,
+      "stock": 7,
+      "image": "",
+      "description": "Modelo ficticio. Especificaciones y precio ilustrativos para BuildPC.",
+      "specs": {
+        "wattage": 750,
+        "formFactor": "ATX",
+        "connectors": [
+          "PCIe 8 pines",
+          "PCIe 8 pines",
+          "16 pines"
+        ],
+        "efficiencyRating": "Gold"
+      }
+    },
+    {
+      "id": "psu-5",
+      "categoryId": "psu",
+      "name": "Pulse SFX 650 W",
+      "brand": "Pulse",
+      "price": 850,
+      "stock": 3,
+      "image": "",
+      "description": "Modelo ficticio. Especificaciones y precio ilustrativos para BuildPC.",
+      "specs": {
+        "wattage": 650,
+        "formFactor": "SFX",
+        "connectors": [
+          "PCIe 8 pines",
+          "PCIe 8 pines"
+        ],
+        "efficiencyRating": "Gold"
+      }
+    },
+    {
+      "id": "psu-6",
+      "categoryId": "psu",
+      "name": "Pulse 850 W",
+      "brand": "Pulse",
+      "price": 995,
+      "stock": 4,
+      "image": "",
+      "description": "Modelo ficticio. Especificaciones y precio ilustrativos para BuildPC.",
+      "specs": {
+        "wattage": 850,
+        "formFactor": "ATX",
+        "connectors": [
+          "PCIe 8 pines",
+          "PCIe 8 pines",
+          "16 pines"
+        ],
+        "efficiencyRating": "Gold"
+      }
+    },
+    {
+      "id": "case-2",
+      "categoryId": "case",
+      "name": "Frame Air Compact",
+      "brand": "Frame",
+      "price": 360,
+      "stock": 5,
+      "image": "",
+      "description": "Modelo ficticio. Especificaciones y precio ilustrativos para BuildPC.",
+      "specs": {
+        "supportedMotherboardFormFactors": [
+          "mATX",
+          "Mini-ITX"
+        ],
+        "supportedPsuFormFactors": [
+          "ATX"
+        ],
+        "maxGpuLengthMm": 260,
+        "maxCoolerHeightMm": 145,
+        "gpuSlots": 2
+      }
+    },
+    {
+      "id": "case-3",
+      "categoryId": "case",
+      "name": "Frame Mini",
+      "brand": "Frame",
+      "price": 590,
+      "stock": 6,
+      "image": "",
+      "description": "Modelo ficticio. Especificaciones y precio ilustrativos para BuildPC.",
+      "specs": {
+        "supportedMotherboardFormFactors": [
+          "Mini-ITX"
+        ],
+        "supportedPsuFormFactors": [
+          "SFX"
+        ],
+        "maxGpuLengthMm": 235,
+        "maxCoolerHeightMm": 85,
+        "gpuSlots": 2
+      }
+    },
+    {
+      "id": "case-4",
+      "categoryId": "case",
+      "name": "Frame Studio XL",
+      "brand": "Frame",
+      "price": 780,
+      "stock": 7,
+      "image": "",
+      "description": "Modelo ficticio. Especificaciones y precio ilustrativos para BuildPC.",
+      "specs": {
+        "supportedMotherboardFormFactors": [
+          "ATX",
+          "mATX",
+          "Mini-ITX"
+        ],
+        "supportedPsuFormFactors": [
+          "ATX"
+        ],
+        "maxGpuLengthMm": 400,
+        "maxCoolerHeightMm": 180,
+        "gpuSlots": 4
+      }
+    },
+    {
+      "id": "cooler-2",
+      "categoryId": "cooler",
+      "name": "Boreal Low 65",
+      "brand": "Boreal",
+      "price": 185,
+      "stock": 5,
+      "image": "",
+      "description": "Modelo ficticio. Especificaciones y precio ilustrativos para BuildPC.",
+      "specs": {
+        "supportedSockets": [
+          "AM4",
+          "AM5",
+          "LGA1700"
+        ],
+        "heightMm": 65,
+        "ratedCoolingW": 105
+      }
+    },
+    {
+      "id": "cooler-3",
+      "categoryId": "cooler",
+      "name": "Boreal Tower 140",
+      "brand": "Boreal",
+      "price": 355,
+      "stock": 6,
+      "image": "",
+      "description": "Modelo ficticio. Especificaciones y precio ilustrativos para BuildPC.",
+      "specs": {
+        "supportedSockets": [
+          "AM4",
+          "AM5",
+          "LGA1700"
+        ],
+        "heightMm": 158,
+        "ratedCoolingW": 200
+      }
+    },
+    {
+      "id": "cooler-4",
+      "categoryId": "cooler",
+      "name": "Boreal Dual 160",
+      "brand": "Boreal",
+      "price": 560,
+      "stock": 7,
+      "image": "",
+      "description": "Modelo ficticio. Especificaciones y precio ilustrativos para BuildPC.",
+      "specs": {
+        "supportedSockets": [
+          "AM4",
+          "AM5",
+          "LGA1700"
+        ],
+        "heightMm": 163,
+        "ratedCoolingW": 250
       }
     }
   ],

@@ -1,4 +1,4 @@
-const essentials = ['cpu', 'motherboard', 'ram', 'storage', 'psu', 'case']
+export const ESSENTIAL_CATEGORIES = ['cpu', 'motherboard', 'ram', 'storage', 'psu', 'case']
 
 export function evaluateCompatibility(selection) {
   const issues = []
@@ -11,7 +11,7 @@ export function evaluateCompatibility(selection) {
   const psu = specs('psu')
   const storage = specs('storage')
   const cooler = specs('cooler')
-  const missing = essentials.filter((category) => !selection[category])
+  const missing = ESSENTIAL_CATEGORIES.filter((category) => !selection[category])
   if (cpu.integratedGraphics === false && !selection.gpu) missing.push('gpu')
 
   function add(severity, code, message, affectedCategories) {
@@ -80,5 +80,7 @@ export function evaluateCompatibility(selection) {
   }
 
   const hasErrors = issues.some(({ severity }) => severity === 'error')
-  return { issues, missing, estimatedW, hasErrors }
+  const summary = { errors: issues.filter(({ severity }) => severity === 'error').length,
+    warnings: issues.filter(({ severity }) => severity === 'warning').length }
+  return { issues, missing, estimatedW, hasErrors, summary }
 }

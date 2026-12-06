@@ -1,0 +1,29 @@
+.form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: 1rem; }
+.admin-form { display: grid; gap: 1rem; margin-top: 1rem; }
+.admin-form legend { margin-bottom: .75rem; font-weight: 700; }
+textarea { width: 100%; padding: .55rem .65rem; border: 1px solid #495b6a; border-radius: .55rem; background: #111820; }
+.table-scroll { overflow-x: auto; margin-block: .75rem; }
+.data-table { width: 100%; border-collapse: collapse; font-size: .9rem; text-align: start; }
+.data-table td, .data-table th { padding: .65rem; border-bottom: 1px solid var(--border); text-align: start; }
+.data-table th { font-weight: 700; }
+.quote-print { margin-top: 1rem; }
+.detail-info .detail-actions { margin-block: 1rem 1.5rem; }
+.detail-info .detail-actions .button { margin: 0; }
+.favorite-item { display: flex; flex-direction: column; gap: .5rem; min-width: 0; }
+.favorite-item .product-card { flex: 1; }
+.compare-table th { min-width: 9rem; }
+.compare-table img { display: block; width: 7rem; height: auto; margin-bottom: .4rem; border-radius: .55rem; }
+.compare-table th .button { display: flex; margin-top: .4rem; }
+.metric-row { display: flex; justify-content: space-between; gap: .7rem; border-bottom: 1px solid var(--border); padding-block: .55rem; }
+.stat-card strong { display: block; margin-top: .6rem; font-size: 2rem; color: var(--accent); }
+.plain-list { padding-inline-start: 1.2rem; list-style: disc; }
+@media print {
+  :root { color-scheme: light; background: white; color: #111; }
+  body:has(.quote-print) :is(.site-header, .site-footer, .skip-link, .no-print) { display: none; }
+  body:has(.quote-print) :is(#app, .main-content) { display: block; padding: 0; width: 100%; min-height: 0; }
+  .quote-print { color: #111; border: 0; background: white; margin: 0; padding: 0; }
+  .quote-print .eyebrow { color: #111; }
+  .quote-print .table-scroll { overflow: visible; }
+  .quote-print td, .quote-print th { border-color: #bbb; }
+  .quote-print tr { break-inside: avoid; }
+}

@@ -1,4 +1,7 @@
 import { defineStore } from 'pinia'
+import { useCatalog } from './catalog'
+import { evaluateCompatibility } from '../utils/compatibility'
+import { selectionFromIds, totalCents } from '../utils/quotes'
 
 const storageKey = 'buildpc:build:v1'
 
@@ -14,6 +17,18 @@ function readDraft() {
 
 export const useBuild = defineStore('build', {
   state: readDraft,
+  getters: {
+    selection: (state) => selectionFromIds(state.ids, useCatalog().products),
+    compatibility() {
+      return evaluateCompatibility(this.selection)
+    },
+    total() {
+      return totalCents(Object.values(this.selection)) / 100
+    },
+    selectedCount() {
+      return Object.keys(this.selection).length
+    },
+  },
   actions: {
     save() {
       try {
@@ -27,6 +42,12 @@ export const useBuild = defineStore('build', {
       this.ids[product.categoryId] = product.id
       this.save()
       return true
+    },
+    replaceSelection(selection, budget = this.budget) {
+      this.ids = Object.fromEntries(Object.entries(selection)
+        .filter(([, product]) => product.stock > 0)
+        .map(([category, product]) => [category, product.id]))
+      this.setBudget(budget)
     },
     remove(category) {
       delete this.ids[category]

@@ -13,6 +13,10 @@ import { CircuitBoard } from 'lucide-vue-next'
         <RouterLink to="/">Inicio</RouterLink>
         <RouterLink to="/catalogo">Catálogo</RouterLink>
         <RouterLink to="/configurador">Configurador</RouterLink>
+        <RouterLink to="/cotizaciones">Cotizaciones</RouterLink>
+        <RouterLink to="/favoritos">Favoritos</RouterLink>
+        <RouterLink to="/comparador">Comparador</RouterLink>
+        <RouterLink to="/admin">Administración</RouterLink>
       </nav>
     </div>
   </header>

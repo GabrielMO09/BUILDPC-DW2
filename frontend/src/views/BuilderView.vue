@@ -1,6 +1,7 @@
 <script setup>
-import { computed, ref, watch } from 'vue'
-import { useRoute } from 'vue-router'
+import { computed, ref, watchEffect } from 'vue'
+import { storeToRefs } from 'pinia'
+import { useRoute, useRouter } from 'vue-router'
 import { CircleAlert, CircleCheck, Gauge, Plus, RotateCcw, ShieldCheck, Trash2, TriangleAlert } from 'lucide-vue-next'
 import CatalogStatus from '../components/CatalogStatus.vue'
 import HardwareImage from '../components/HardwareImage.vue'
@@ -8,10 +9,18 @@ import ComponentPicker from '../components/ComponentPicker.vue'
 import { productSpecs } from '../utils/productSpecs'
 import { useBuild } from '../stores/build'
 import { useCatalog } from '../stores/catalog'
-import { evaluateCompatibility } from '../utils/compatibility'
 import { formatMoney } from '../utils/money'
+import { createQuoteSnapshot, selectionFromIds } from '../utils/quotes'
+import { getComponents } from '../services/components.service'
+import { useQuotes } from '../stores/quotes'
 
 const route = useRoute()
+const router = useRouter()
+const quotes = useQuotes()
+const quoteDialog = ref(null)
+const quoteTitle = ref('')
+const quoteError = ref('')
+const quotePending = ref(false)
 const catalog = useCatalog()
 const build = useBuild()
 const dialog = ref(null)
@@ -24,22 +33,15 @@ const presets = {
 }
 const preset = computed(() => Object.hasOwn(presets, route.query.propuesta) ? presets[route.query.propuesta] : null)
 const products = computed(() => new Map(catalog.products.map((product) => [product.id, product])))
-const selection = computed(() => Object.fromEntries(Object.entries(build.ids)
-  .map(([category, id]) => [category, products.value.get(id)])
-  .filter(([category, product]) => product?.categoryId === category)))
-const compatibility = computed(() => evaluateCompatibility(selection.value))
-const total = computed(() => Object.values(selection.value)
-  .reduce((cents, product) => cents + Math.round(product.price * 100), 0) / 100)
+const { selection, compatibility, total, selectedCount } = storeToRefs(build)
 const budgetDelta = computed(() => (Math.round(build.budget * 100) - Math.round(total.value * 100)) / 100)
 const unavailable = computed(() => Object.values(selection.value).filter((product) => product.stock <= 0))
-const selectedCount = computed(() => Object.keys(selection.value).length)
-
-watch(() => catalog.status, (status) => {
-  if (status !== 'ready') return
+watchEffect(() => {
+  if (catalog.status !== 'ready') return
   for (const category of Object.keys(build.ids)) {
     if (!selection.value[category]) build.remove(category)
   }
-}, { immediate: true })
+})
 
 function applyPreset() {
   const items = preset.value.map((id) => products.value.get(id))
@@ -47,8 +49,7 @@ function applyPreset() {
     message.value = 'Algunas piezas de la propuesta ya no están disponibles.'
     return
   }
-  for (const category of Object.keys(build.ids)) build.remove(category)
-  items.forEach((product) => build.select(product))
+  build.replaceSelection(Object.fromEntries(items.map((product) => [product.categoryId, product])))
   message.value = 'Configuración de partida aplicada.'
 }
 
@@ -67,6 +68,33 @@ function removeProduct(category) {
   message.value = category.name + ' eliminado de la configuración.'
 }
 
+async function saveQuote() {
+  if (quotePending.value) return
+  quotePending.value = true
+  quoteError.value = ''
+  try {
+    const ids = { ...build.ids }
+    const currentPrices = Object.fromEntries(Object.entries(selection.value).map(([key, item]) => [key, item.price]))
+    const components = await getComponents()
+    const updated = selectionFromIds(ids, components)
+    catalog.products = components
+    if (Object.keys(updated).length !== Object.keys(ids).length) {
+      throw new Error('Alguna pieza desapareció del catálogo. Revísala antes de guardar.')
+    }
+    const payload = createQuoteSnapshot(quoteTitle.value, updated)
+    if (payload.items.some((item) => item.price !== currentPrices[item.categoryId])) {
+      throw new Error('El precio cambió. Cierra este cuadro y revisa el total actualizado.')
+    }
+    const quote = await quotes.add(payload)
+    quoteDialog.value.close()
+    await router.push('/cotizaciones/' + quote.id)
+  } catch (error) {
+    quoteError.value = error.response || error.code ? 'No se pudo guardar la cotización. Revisa la conexión.' : error.message
+  } finally {
+    quotePending.value = false
+  }
+}
+
 function reset() {
   build.reset()
   dialog.value.close()
@@ -78,6 +106,7 @@ function reset() {
   <header class="page-heading">
     <h1>Configurador inteligente</h1>
     <p class="intro">Elige tus piezas, revisa cómo encajan y ajusta el costo a tu presupuesto.</p>
+    <RouterLink class="text-link" to="/smart-builder">Obtener una recomendación con Smart Builder</RouterLink>
   </header>
   <CatalogStatus>
     <div v-if="preset" class="panel preset-banner">
@@ -153,10 +182,25 @@ function reset() {
             </li>
           </ul>
         </section>
+        <button class="button primary" type="button" :disabled="compatibility.missing.length > 0 || compatibility.hasErrors || unavailable.length > 0"
+          @click="quoteError = ''; quoteDialog.showModal()">Guardar cotización</button>
+        <p class="muted">Guarda una estimación de demostración cuando las piezas esenciales estén disponibles y sin errores.</p>
       </aside>
     </div>
   </CatalogStatus>
 
+  <dialog ref="quoteDialog" class="panel" aria-labelledby="quote-title" @cancel.prevent="!quotePending && quoteDialog.close()">
+    <h2 id="quote-title">Guardar cotización</h2>
+    <p>Se conservarán los precios y las advertencias de esta configuración.</p>
+    <form class="admin-form" @submit.prevent="saveQuote">
+      <label>Título <input v-model="quoteTitle" autofocus maxlength="80" required placeholder="Mi próxima PC" /></label>
+      <p v-if="quoteError" role="alert" class="unavailable">{{ quoteError }}</p>
+      <div class="actions">
+        <button class="button" type="button" :disabled="quotePending" @click="quoteDialog.close()">Cancelar</button>
+        <button class="button primary" :disabled="quotePending">{{ quotePending ? 'Guardando…' : 'Guardar' }}</button>
+      </div>
+    </form>
+  </dialog>
   <dialog ref="dialog" class="panel" aria-labelledby="reset-title">
     <h2 id="reset-title">¿Reiniciar la configuración?</h2>
     <p>Se borrarán las piezas seleccionadas y el presupuesto.</p>
